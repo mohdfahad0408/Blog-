@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title><%= blog.title %> | Blogify</title>
+    <%- include('./partials/head') %>
+</head>
+
+<body>
+    <%- include('./partials/navbar') %>
+
+    <main class="container py-4 py-md-5">
+        <div class="row justify-content-center">
+            <article class="col-lg-10 col-xl-9">
+                <div class="card border-0 shadow-sm overflow-hidden">
+                    <div class="ratio ratio-16x9">
+                        <% if (blog.coverImageUrl) { %>
+                            <img src="/<%= blog.coverImageUrl %>" class="w-100 h-100 object-fit-cover"
+                                alt="Cover image for <%= blog.title %>">
+                        <% } else { %>
+                            <img src="/uploads/defaultCoverImage.png" class="w-100 h-100 object-fit-cover"
+                                alt="Default cover image">
+                        <% } %>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        <h1 class="card-title display-5 fw-bold mb-4"><%= blog.title %></h1>
+                        <% if (blog.createdBy) { %>
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <img src="/<%= (blog.createdBy.profileImageUrl || 'images/default.png').replace(/^\.\//, '') %>"
+                                    class="rounded-circle object-fit-cover" width="48" height="48"
+                                    alt="Profile photo of <%= blog.createdBy.firstName %>">
+                                <div>
+                                    <div class="small text-body-secondary">Written by</div>
+                                    <div class="fw-semibold"><%= blog.createdBy.firstName %></div>
+                                </div>
+                            </div>
+                        <% } %>
+                        <pre class="fs-5 lh-lg text-break text-body bg-transparent border-0 p-0 mb-0"
+                            style="font-family: inherit; white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible;"><%= blog.body %></pre>
+                    </div>
+                </div>
+
+                <section class="card border-0 shadow-sm mt-4">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-3">Leave a comment</h2>
+                        <% if (user) { %>
+                            <form action="/blog/comment/<%= blog._id %>" method="post">
+                                <div class="mb-3">
+                                    <label for="comment" class="form-label">Your comment</label>
+                                    <textarea id="comment" name="content" class="form-control" rows="4"
+                                        placeholder="Write your comment..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Post comment</button>
+                            </form>
+                        <% } else { %>
+                            <p class="mb-0">
+                                <a href="/user/signin">Sign in</a> to leave a comment.
+                            </p>
+                        <% } %>
+                    </div>
+                </section>
+
+                <section class="card border-0 shadow-sm mt-4">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-2">Comments <span class="text-body-secondary">(<%= comments.length %>)</span></h2>
+                        <% if (comments.length) { %>
+                            <% comments.forEach(comment => { %>
+                                <article class="d-flex gap-3 py-3 border-bottom">
+                                    <img src="/<%= (comment.createdBy && comment.createdBy.profileImageUrl
+                                            ? comment.createdBy.profileImageUrl
+                                            : 'images/default.png').replace(/^\.\//, '') %>"
+                                        class="rounded-circle object-fit-cover flex-shrink-0" width="40" height="40"
+                                        alt="Profile photo of <%= comment.createdBy ? comment.createdBy.firstName : 'comment author' %>">
+                                    <div class="flex-grow-1">
+                                        <div class="fw-semibold">
+                                            <%= comment.createdBy ? comment.createdBy.firstName : 'Former user' %>
+                                        </div>
+                                        <p class="mb-0 text-break"><%= comment.content %></p>
+                                    </div>
+                                </article>
+                            <% }) %>
+                        <% } else { %>
+                            <p class="text-body-secondary mb-0">No comments yet. Be the first to comment.</p>
+                        <% } %>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+</body>
+<%- include('./partials/scripts') %>
+
+</html>

@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>Document</title>
+    <title>Blog</title>
     <%- include('./partials/head') %>
 </head>
 
@@ -25,7 +25,15 @@
                             <% } %>
                             <div class="card-body">
                                 <h5 class="card-title"><%= blog.title %></h5>
-                                <a href="" class="btn btn-primary">View</a>
+                                <div class="d-flex align-items-center gap-2 card-text small text-body-secondary mb-3">
+                                    <img src="/<%= (blog.createdBy && blog.createdBy.profileImageUrl
+                                            ? blog.createdBy.profileImageUrl
+                                            : 'images/default.png').replace(/^\.\//, '') %>"
+                                        class="rounded-circle object-fit-cover flex-shrink-0" width="32" height="32"
+                                        alt="Profile photo of <%= blog.createdBy ? blog.createdBy.firstName : 'unknown author' %>">
+                                    <span>Written by <span class="fw-semibold text-body"><%= blog.createdBy ? blog.createdBy.firstName : 'Unknown author' %></span></span>
+                                </div>
+                                <a href="/blog/<%=blog._id  %>" class="btn btn-primary">View</a>
                             </div>
                         </div>
                     </div>

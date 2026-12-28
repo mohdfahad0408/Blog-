@@ -26,7 +26,9 @@ app.set("views",path.resolve("./views"))
 console.log(path.resolve("./views"))
 
 app.get("/",async(req,res)=>{
-    const allBlogs=await (await Blog.find({}))
+    const allBlogs=await Blog.find({})
+        .sort({ createdAt: -1 })
+        .populate('createdBy', 'firstName profileImageUrl')
 
     res.render("home",{
         user:req.user,

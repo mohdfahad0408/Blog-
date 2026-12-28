@@ -4,6 +4,7 @@ const secret="DCVYD$%^YFr65rfjYHNVGf886@#4fgn;';+-"
 const createTokenForUser=(user)=>{
     const payload={
         _id:user._id,
+        firstName:user.firstName,
         email:user.email,
         profileImageUrl:user.profileImageUrl,
         role:user.role

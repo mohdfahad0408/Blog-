@@ -2,6 +2,7 @@ const express=require("express")
 const router=express.Router()
 const path = require('path');
 const Blog=require("../model/blog")
+const Comment=require("../model/comment")
 
 
 const multer  = require('multer')
@@ -27,6 +28,30 @@ router.get("/add-new",(req,res)=>{
     })
 })
 
+router.get("/:id",async(req,res)=>{
+  const blog=await Blog.findById(req.params.id).populate('createdBy', 'firstName profileImageUrl')
+  const comments=await Comment.find({blogId:req.params.id})
+    .populate('createdBy', 'firstName profileImageUrl')
+    .sort({createdAt:-1})
+  return res.render("blog",{
+    user:req.user,
+    blog,
+    comments
+  })
+
+})
+
+router.post("/comment/:blogId",async(req,res)=>{
+  if (!req.user) return res.redirect('/user/signin')
+
+  await Comment.create({
+    content:req.body.content,
+    blogId:req.params.blogId,
+    createdBy:req.user._id
+  })
+  return res.redirect(`/blog/${req.params.blogId}`)
+})
+
 router.post("/",upload.single('coverImage'),async(req,res)=>{
     const{title,body}=req.body
     const blog=await Blog.create({
@@ -35,7 +60,7 @@ router.post("/",upload.single('coverImage'),async(req,res)=>{
         createdBy:req.user._id,
         coverImageUrl: req.file ? `uploads/${req.file.filename}` : undefined
     })
-    return res.redirect(`/blog.${blog._id}`)
+    return res.redirect(`/blog/${blog._id}`)
 })
 
 
