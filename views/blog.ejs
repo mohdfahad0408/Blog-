@@ -23,7 +23,10 @@
                         <% } %>
                     </div>
                     <div class="card-body p-4 p-md-5">
-                        <h1 class="card-title display-5 fw-bold mb-4"><%= blog.title %></h1>
+                        <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                            <h1 class="card-title display-5 fw-bold mb-0"><%= blog.title %></h1>
+                            <a href="/blog/<%= blog._id %>/edit" class="btn btn-outline-primary flex-shrink-0">Edit</a>
+                        </div>
                         <% if (blog.createdBy) { %>
                             <div class="d-flex align-items-center gap-3 mb-4">
                                 <img src="/<%= (blog.createdBy.profileImageUrl || 'images/default.png').replace(/^\.\//, '') %>"

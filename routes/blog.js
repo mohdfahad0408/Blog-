@@ -28,6 +28,26 @@ router.get("/add-new",(req,res)=>{
     })
 })
 
+router.get("/:id/edit",async(req,res)=>{
+  const blog=await Blog.findById(req.params.id)
+  if (!blog) return res.status(404).send("Blog not found")
+  return res.render("editBlog",{
+    user:req.user,
+    blog
+  })
+})
+
+router.post("/:id/edit",upload.single('coverImage'),async(req,res)=>{
+  const {title,body}=req.body
+  const updateData={title,body}
+  if (req.file) {
+    updateData.coverImageUrl=`uploads/${req.file.filename}`
+  }
+  const blog=await Blog.findByIdAndUpdate(req.params.id, updateData, { new: true, runValidators: true })
+  if (!blog) return res.status(404).send("Blog not found")
+  return res.redirect(`/blog/${blog._id}`)
+})
+
 router.get("/:id",async(req,res)=>{
   const blog=await Blog.findById(req.params.id).populate('createdBy', 'firstName profileImageUrl')
   const comments=await Comment.find({blogId:req.params.id})

@@ -33,7 +33,10 @@
                                         alt="Profile photo of <%= blog.createdBy ? blog.createdBy.firstName : 'unknown author' %>">
                                     <span>Written by <span class="fw-semibold text-body"><%= blog.createdBy ? blog.createdBy.firstName : 'Unknown author' %></span></span>
                                 </div>
-                                <a href="/blog/<%=blog._id  %>" class="btn btn-primary">View</a>
+                                <div class="d-flex gap-2">
+                                    <a href="/blog/<%= blog._id %>" class="btn btn-primary">View</a>
+                                    <a href="/blog/<%= blog._id %>/edit" class="btn btn-outline-secondary">Edit</a>
+                                </div>
                             </div>
                         </div>
                     </div>
