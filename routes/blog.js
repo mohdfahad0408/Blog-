@@ -28,6 +28,17 @@ router.get("/add-new",(req,res)=>{
     })
 })
 
+router.get("/my-blogs",async(req,res)=>{
+  if (!req.user) return res.redirect('/user/signin')
+  const blogs=await Blog.find({createdBy:req.user._id})
+    .populate('createdBy', 'firstName profileImageUrl')
+    .sort({createdAt:-1})
+  return res.render("myBlogs",{
+    user:req.user,
+    blogs
+  })
+})
+
 router.get("/:id/edit",async(req,res)=>{
   const blog=await Blog.findById(req.params.id)
   if (!blog) return res.status(404).send("Blog not found")

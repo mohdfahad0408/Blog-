@@ -10,7 +10,6 @@
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="/">Home</a>
         </li>
-        
       </ul>
       <ul class="navbar-nav ms-lg-auto mt-2 mt-lg-0 align-items-lg-center gap-2">
         <% if (locals.user) { %>
@@ -25,6 +24,10 @@
               <%= locals.user.firstName || locals.user.email %>
             </a>
             <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <a class="dropdown-item" href="/blog/my-blogs">My Blogs</a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
               <li class="px-2 py-1">
                 <a class="btn btn-outline-danger w-100" href="/user/logout">Logout</a>
               </li>
